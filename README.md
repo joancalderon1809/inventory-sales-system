@@ -61,4 +61,4 @@ Cubren dos cajeros vendiendo la última unidad, ventas repetidas por una mala co
 - Yape, Plin y tarjeta se registran a mano; el sistema no confirma el pago.
 - Necesita conexión con el servidor para vender.
 
-Hecho con apoyo de herramientas de IA. Licencia MIT.
+Licencia MIT.

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inventario de bodega</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header><div class="ancho"><h1>Inventario de bodega</h1>
+  <div class="acc"><button id="copia" class="sec">Guardar copia</button><label class="boton sec" tabindex="0">Abrir copia<input id="abrir" type="file" accept=".db" hidden></label></div></div></header>
+<p id="demo" class="demo" hidden><span>Estás viendo datos de ejemplo.</span> <button id="vaciar">Empezar con mi negocio</button></p>
+<main class="ancho">
+  <section class="registrar">
+    <h2>Registrar</h2>
+    <form id="mov">
+      <div class="tipos" role="radiogroup" aria-label="Tipo de movimiento">
+        <label><input type="radio" name="tipo" value="venta" checked><span>Venta</span></label>
+        <label><input type="radio" name="tipo" value="compra"><span>Compra</span></label>
+        <label><input type="radio" name="tipo" value="merma"><span>Merma</span></label>
+      </div>
+      <label>Producto<select name="producto" required></select></label>
+      <label>Cantidad <span id="unidad"></span><input name="cantidad" type="number" min="0.001" step="any" inputmode="decimal" required></label>
+      <p id="previo"></p>
+      <button class="pri">Registrar</button>
+      <p id="aviso" role="status"></p>
+    </form>
+    <h3>Últimos movimientos</h3>
+    <ul id="historial"></ul>
+    <button id="deshacer" class="texto">Deshacer el último</button>
+  </section>
+  <div class="col">
+    <section>
+      <div class="cab"><h2>Resultado</h2><select id="periodo" aria-label="Periodo"><option value="0">Hoy</option><option value="6" selected>Últimos 7 días</option><option value="29">Últimos 30 días</option></select></div>
+      <div id="resumen" class="resumen"></div>
+      <h3>Lo que más vende</h3>
+      <div id="top"></div>
+    </section>
+    <section>
+      <div class="cab"><h2>Stock</h2><button id="nuevo" class="sec">Agregar producto</button></div>
+      <p id="alerta" class="nota"></p>
+      <div class="desliza"><table><thead><tr><th>Producto</th><th class="n">Stock</th><th class="n">Mínimo</th><th class="n">Precio</th></tr></thead><tbody id="stock"></tbody></table></div>
+    </section>
+  </div>
+</main>
+<dialog id="dlg"><form method="dialog" id="prod"><h2>Producto nuevo</h2>
+  <label>Nombre<input name="nombre" required maxlength="60"></label>
+  <label>Se vende por<select name="unidad"><option>unidad</option><option>kg</option><option>lata</option><option>litro</option><option>paquete</option></select></label>
+  <div class="par"><label>Te cuesta (S/)<input name="costo" type="number" min="0" step="0.01" required></label><label>Lo vendes a (S/)<input name="precio" type="number" min="0" step="0.01" required></label></div>
+  <div class="par"><label>Tienes ahora<input name="inicial" type="number" min="0" step="any" value="0"></label><label>Avisar cuando queden<input name="minimo" type="number" min="0" step="any" value="0"></label></div>
+  <p id="avisoProd" role="alert"></p>
+  <div class="acc"><button type="button" class="sec" id="cancelar">Cancelar</button><button class="pri">Agregar</button></div></form></dialog>
+<script src="vendor/sql-wasm.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>
